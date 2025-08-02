@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SoviKart - Premium Watches</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f3f3fc;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #2c2c54;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a, .auth-buttons button {
+      color: #fff;
+      text-decoration: none;
+      background: #706fd3;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover, .auth-buttons button:hover {
+      background: #574b90;
+    }
+
+    .search-bar {
+      margin: 1rem auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      width: 100%;
+      max-width: 600px;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 1px solid #aaa;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: border 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #706fd3;
+      outline: none;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 2rem;
+      gap: 2rem;
+    }
+
+    .sidebar {
+      flex: 1 1 250px;
+      max-width: 280px;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      font-size: 0.95rem;
+    }
+
+    .sidebar h3 {
+      margin: 1rem 0 0.5rem;
+      color: #2c2c54;
+      font-size: 1.1rem;
+    }
+
+    .products {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product {
+      background: #fff;
+      border: 1px solid #dcdcdc;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .product img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      margin-top: 1rem;
+    }
+
+    .product-info h4 {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .add-cart {
+      margin-top: auto;
+      background: #2c2c54;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .add-cart:hover {
+      background: #706fd3;
+    }
+
+    .cart {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      background: #fff;
+      padding: 1rem;
+      border-top-left-radius: 12px;
+      box-shadow: -4px -4px 16px rgba(0,0,0,0.1);
+      max-width: 320px;
+      width: 100%;
+      max-height: 400px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      border-top: 3px solid #2c2c54;
+    }
+
+    .cart h4 {
+      margin-top: 0;
+      color: #2c2c54;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed #ccc;
+      padding-bottom: 0.3rem;
+    }
+
+    .filter-actions {
+      margin-top: 1rem;
+    }
+
+    .filter-actions button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      background: #2c2c54;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .filter-actions button:hover {
+      background: #706fd3;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      .products {
+        padding-left: 0;
+      }
+      .sidebar {
+        order: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SoviKart</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Watches</a>
+      <a href="#">Cart 🛒</a>
+      <div class="auth-buttons">
+        <button>Login</button>
+        <button>Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search watches...">
+  </div>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Sort by</h3>
+      <select id="sort">
+        <option value="">Select</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+
+      <h3>Strap Material</h3>
+      <label><input type="checkbox" value="Leather" class="filter-strap"> Leather</label><br>
+      <label><input type="checkbox" value="Metal" class="filter-strap"> Metal</label><br>
+      <label><input type="checkbox" value="Silicone" class="filter-strap"> Silicone</label>
+
+      <h3>Price Range</h3>
+      <label><input type="checkbox" value="5000-10000" class="filter-price"> ₹5,000–₹10,000</label><br>
+      <label><input type="checkbox" value="10000-15000" class="filter-price"> ₹10,000–₹15,000</label>
+
+      <h3>Dial Shape</h3>
+      <label><input type="checkbox" class="filter-dial" value="Round"> Round</label><br>
+      <label><input type="checkbox" class="filter-dial" value="Square"> Square</label>
+
+      <h3>Color</h3>
+      <label><input type="checkbox" class="filter-color" value="Black"> Black</label><br>
+      <label><input type="checkbox" class="filter-color" value="Gold"> Gold</label><br>
+      <label><input type="checkbox" class="filter-color" value="Silver"> Silver</label>
+
+      <div class="filter-actions">
+        <button onclick="applyFilters()">Apply Filters</button>
+      </div>
+    </aside>
+
+    <section class="products" id="product-list">
+      <!-- Products will be injected here -->
+    </section>
+  </div>
+
+  <div class="cart" id="cart">
+    <h4>Shopping Cart</h4>
+    <div id="cart-items"></div>
+  </div>
+
+  <script>
+    const products = [
+      { name: "Titan Edge", price: 8999, strap: "Leather", dial: "Round", color: "Black", image: "titan15.webp" },
+      { name: "Titan Regalia", price: 11999, strap: "Metal", dial: "Square", color: "Silver", image: "titan 16.webp" },
+      { name: "Titan Neo", price: 7499, strap: "Silicone", dial: "Round", color: "Black", image: "titan17.webp" },
+      { name: "Titan Chrono", price: 10499, strap: "Metal", dial: "Round", color: "Gold", image: "titan 18.webp" },
+      { name: "Titan Smart Pro", price: 13999, strap: "Leather", dial: "Square", color: "Black", image: "titan 19.jpg" },
+      { name: "Titan Trend", price: 9499, strap: "Metal", dial: "Round", color: "Silver", image: "titan 20.webp" }
+    ];
+
+    let filteredProducts = [...products];
+    let cart = [];
+
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const searchInput = document.getElementById("search");
+    const sortSelect = document.getElementById("sort");
+
+    function renderProducts(items) {
+      productList.innerHTML = "";
+      items.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product";
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div class="product-info">
+            <h4>${p.name}</h4>
+            <p>₹${p.price}</p>
+            <button class="add-cart" onclick="addToCart('${p.name}', ${p.price})">Buy Now</button>
+          </div>`;
+        productList.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.textContent = `${item.name} - ₹${item.price}`;
+        cartItems.appendChild(div);
+        total += item.price;
+      });
+
+      const totalDiv = document.createElement("div");
+      totalDiv.style.marginTop = "1rem";
+      totalDiv.innerHTML = `<strong>Total: ₹${total}</strong>`;
+      cartItems.appendChild(totalDiv);
+    }
+
+    function applyFilters() {
+      const straps = [...document.querySelectorAll('.filter-strap:checked')].map(i => i.value);
+      const prices = [...document.querySelectorAll('.filter-price:checked')].map(i => i.value);
+      const dials = [...document.querySelectorAll('.filter-dial:checked')].map(i => i.value);
+      const colors = [...document.querySelectorAll('.filter-color:checked')].map(i => i.value);
+
+      filteredProducts = products.filter(p => {
+        const inStrap = !straps.length || straps.includes(p.strap);
+        const inPrice = !prices.length || prices.some(range => {
+          const [min, max] = range.split("-").map(Number);
+          return p.price >= min && p.price <= max;
+        });
+        const inDial = !dials.length || dials.includes(p.dial);
+        const inColor = !colors.length || colors.includes(p.color);
+        return inStrap && inPrice && inDial && inColor;
+      });
+
+      if (sortSelect.value === "low-high") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+      } else if (sortSelect.value === "high-low") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+      }
+
+      renderProducts(filteredProducts);
+    }
+
+    searchInput.addEventListener("input", () => {
+      const keyword = searchInput.value.toLowerCase();
+      const results = filteredProducts.filter(p => p.name.toLowerCase().includes(keyword));
+      renderProducts(results);
+    });
+
+    sortSelect.addEventListener("change", applyFilters);
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
